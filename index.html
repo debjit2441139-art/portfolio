@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DEBJIT | Game Artist Portfolio</title>
+  <meta name="description" content="Professional Game UI/UX Artist & Animator specializing in high-end mobile and PC game interfaces, event UI design, and Spine 2D animations." />
+  <meta property="og:title" content="DEBJIT | Game Artist Portfolio" />
+  <meta property="og:description" content="Crafting epic game worlds through immersive UI art and animation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div id="loading-screen">
+    <div class="ls-content">
+      <div class="ls-name" id="ls-name">DEBJIT</div>
+      <div class="ls-subtitle">GAME ARTIST &amp; SPINE ANIMATOR</div>
+      <div class="ls-bar-area">
+        <span class="ls-loading-label">LOADING</span>
+        <div class="ls-track" id="ls-track">
+          <div class="ls-fill" id="ls-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Particle Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Custom Glowing Cursor -->
+  <div id="cyan-cursor">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 4L4 22L9 17L14 25L17 23L12 15L20 15Z" fill="rgba(140, 240, 255, 0.95)" stroke="#00d4ff" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">DEB</span>
+        <span class="logo-dot">.</span>
+        <span class="logo-dev">JIT</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active" data-section="home">HOME</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">ABOUT</a></li>
+        <li><a href="#portfolio" class="nav-link" data-section="portfolio">ARTWORK</a></li>
+        <li><a href="#spine" class="nav-link" data-section="spine">ANIMATIONS</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">SKILLS</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">CONTACT</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Drawer backdrop overlay — only visible on mobile -->
+    <div class="nav-drawer-overlay" id="nav-drawer-overlay"></div>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section id="home" class="bfs-screen">
+
+    <!-- Background layers -->
+    <div class="bfs-bg"></div>
+    <div class="bfs-scanlines"></div>
+
+    <!-- ── Navigation list (Left sidebar on desktop/landscape, 3x2 bottom command deck on portrait phones) ── -->
+    <nav class="bfs-list" id="bfs-nav" aria-label="Primary HUD navigation">
+      <button type="button" class="bfs-list-item active" data-href="#home" data-section="home" id="bfs-item-home">
+        <div class="bfs-item-thumb">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="bfs-item-info">
+          <div class="bfs-item-name">HOME</div>
+          <div class="bfs-item-sub">Start Here</div>
+        </div>
+        <div class="bfs-item-sel"></div>
+      </button>
+      <button type="button" class="bfs-list-item" data-href="#about" data-section="about" id="bfs-item-about">
+        <div class="bfs-item-thumb">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="bfs-item-info">
+          <div class="bfs-item-name">ABOUT</div>
+          <div class="bfs-item-sub">Identity</div>
+        </div>
+      </button>
+      <button type="button" class="bfs-list-item" data-href="#portfolio" data-section="portfolio" id="bfs-item-artwork">
+        <div class="bfs-item-thumb">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="bfs-item-info">
+          <div class="bfs-item-name">ARTWORK</div>
+          <div class="bfs-item-sub">Gallery</div>
+        </div>
+      </button>
+      <button type="button" class="bfs-list-item" data-href="#spine" data-section="spine" id="bfs-item-anim">
+        <div class="bfs-item-thumb">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="bfs-item-info">
+          <div class="bfs-item-name">ANIMATIONS</div>
+          <div class="bfs-item-sub">Spine 2D</div>
+        </div>
+      </button>
+      <button type="button" class="bfs-list-item" data-href="#skills" data-section="skills" id="bfs-item-skills">
+        <div class="bfs-item-thumb">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="bfs-item-info">
+          <div class="bfs-item-name">SKILLS</div>
+          <div class="bfs-item-sub">Abilities</div>
+        </div>
+      </button>
+      <button type="button" class="bfs-list-item" data-href="#contact" data-section="contact" id="bfs-item-contact">
+        <div class="bfs-item-thumb">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="bfs-item-info">
+          <div class="bfs-item-name">CONTACT</div>
+          <div class="bfs-item-sub">Connect</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ── Main display ── -->
+    <div class="bfs-main" id="bfs-main">
+      <!-- Top info bar -->
+      <header class="bfs-info-bar" id="bfs-info-bar">
+        <div class="bfs-selected-name">DEBJIT</div>
+        <div class="bfs-selected-sub">GAME ARTIST &amp; SPINE ANIMATOR</div>
+        <div class="hud-header-divider" aria-hidden="true">
+          <span class="hud-bracket left"></span>
+          <span class="hud-divider-line"></span>
+          <span class="hud-bracket right"></span>
+        </div>
+      </header>
+
+      <!-- PORTFOLIO — each letter in a span for individual hover glow -->
+      <div class="bfs-portfolio-word" id="bfs-portfolio-word">
+        <span class="pf-letter">P</span><span class="pf-letter">O</span><span class="pf-letter">R</span><span class="pf-letter">T</span><span class="pf-letter">F</span><span class="pf-letter">O</span><span class="pf-letter">L</span><span class="pf-letter">I</span><span class="pf-letter">O</span>
+      </div>
+
+      <!-- Subtle scan-line sweep element for mobile section transitions -->
+      <div class="hud-stage-sweep" id="hud-stage-sweep" aria-hidden="true"></div>
+
+      <!-- Bottom status bar -->
+      <div class="bfs-status-bar">
+        <span class="bfs-status-dot"></span>
+        SELECTED
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================== ABOUT SECTION ===================== -->
+  <section id="about" class="about-section section">
+    <div class="section-header">
+      <div class="section-tag">// IDENTITY</div>
+      <h2 class="section-title">ABOUT <span class="accent">ME</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-container">
+      <!-- Left: Avatar + stats card -->
+      <div class="about-avatar-wrap">
+        <div class="avatar-frame">
+          <div class="avatar-corner tl"></div>
+          <div class="avatar-corner tr"></div>
+          <div class="avatar-corner bl"></div>
+          <div class="avatar-corner br"></div>
+          <img src="assets/Profile Pic/Profile_Pic_02.1.png" alt="Debjit Chowdhury" class="avatar-img" id="avatar-img" />
+          <div class="avatar-scan-line"></div>
+        </div>
+        <div class="avatar-info-panel">
+          <div class="info-row"><span class="info-key">CLASS</span><span class="info-val">Game Artist / Animator</span></div>
+          <div class="info-row"><span class="info-key">RANK</span><span class="info-val">Senior Level</span></div>
+          <div class="info-row"><span class="info-key">BASE</span><span class="info-val">Remote / Worldwide</span></div>
+          <div class="info-row"><span class="info-key">STATUS</span><span class="info-val available">● OPEN</span></div>
+        </div>
+      </div>
+      <!-- Right: Profile content -->
+      <div class="about-content">
+        <div class="about-intro-tag">&lt; PROFILE /&gt;</div>
+        <h3 class="about-name">DEBJIT <span class="accent">CHOWDHURY</span></h3>
+        <p class="about-bio">
+          Hi, my name is Debjit Chowdhury and I'm a Game artist and Spine Animator. I specialize in Animation, character design,
+          concept art, Asset Design and Illustration etc. My goal as an artist is to tell stories and create captivating visuals that
+          connect with audiences.
+        </p>
+        <p class="about-bio">
+          I'm constantly inspired by the world around me and love to experiment with different styles and techniques in my work.
+          From traditional drawing and painting to digital illustration, I'm always looking for new ways to express my creativity.
+        </p>
+        <p class="about-bio">
+          If you're looking for a passionate and versatile Spine Animator or Game artist for your project, please don't hesitate to get in
+          touch. I'm always excited to collaborate and bring new ideas to life.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Game UI Design</span>
+          <span class="tag">Spine Animation</span>
+          <span class="tag">Character Design</span>
+          <span class="tag">Asset Design</span>
+          <span class="tag">Motion Design</span>
+          <span class="tag">Concept Art</span>
+          <span class="tag">Illustration</span>
+          <span class="tag">Photoshop</span>
+          <span class="tag">After Effects</span>
+        </div>
+        <div class="about-cta">
+          <button class="btn-outline" id="open-cv-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg>
+            DEBJIT'S CV
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PORTFOLIO SECTION ===================== -->
+  <section id="portfolio" class="portfolio-section section">
+    <div class="section-header">
+      <div class="section-tag">// WORKS</div>
+      <h2 class="section-title">ARTWORK <span class="accent">GALLERY</span></h2>
+      <div class="section-line"></div>
+      <p class="section-desc">A curated collection of game art, character design, and visual development work</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="portfolio-filters">
+      <button class="filter-btn active" data-filter="all" id="filter-all">ALL</button>
+      <button class="filter-btn" data-filter="character" id="filter-character">CHARACTER</button>
+      <button class="filter-btn" data-filter="concept" id="filter-concept">CONCEPT ART</button>
+      <button class="filter-btn" data-filter="asset" id="filter-asset">ASSET DESIGN</button>
+      <button class="filter-btn" data-filter="ui" id="filter-ui">GAME UI</button>
+      <button class="filter-btn" data-filter="illustration" id="filter-illustration">ILLUSTRATION</button>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div class="portfolio-wrapper">
+
+      <div class="portfolio-grid" id="portfolio-grid">
+
+      <!-- 01: Creepy Girl — featured large card -->
+      <div class="portfolio-card featured" data-category="character" data-index="0">
+        <div class="card-img-wrap">
+          <img src="assets/Artworks/creepy girl.png" alt="Creepy Girl" loading="lazy" />
+          <div class="card-overlay">
+            <div class="card-overlay-content">
+              <span class="card-category-tag">CHARACTER</span>
+              <h3 class="card-title">Creepy Girl</h3>
+              <p class="card-desc">Dark fantasy character concept — detailed face and skin texture work</p>
+              <button class="card-view-btn" data-idx="0">VIEW PROJECT</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-info"><span class="card-num">01</span><span class="card-name">Creepy Girl</span></div>
+          <span class="card-type">CHARACTER</span>
+        </div>
+      </div>
+
+      <!-- 02: Arabian King -->
+      <div class="portfolio-card" data-category="character" data-index="1">
+        <div class="card-img-wrap">
+          <img src="assets/Artworks/Arabian King.png" alt="Arabian King" loading="lazy" />
+          <div class="card-overlay">
+            <div class="card-overlay-content">
+              <span class="card-category-tag">CHARACTER</span>
+              <h3 class="card-title">Arabian King</h3>
+              <p class="card-desc">Regal slot game character with detailed costume design</p>
+              <button class="card-view-btn" data-idx="1">VIEW PROJECT</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-info"><span class="card-num">02</span><span class="card-name">Arabian King</span></div>
+          <span class="card-type">CHARACTER</span>
+        </div>
+      </div>
+
+      <!-- 03: Slot Indian King -->
+      <div class="portfolio-card" data-category="character" data-index="2">
+        <div class="card-img-wrap">
+          <img src="assets/Artworks/Slot Indian King.png" alt="Slot Indian King" loading="lazy" />
+          <div class="card-overlay">
+            <div class="card-overlay-content">
+              <span class="card-category-tag">CHARACTER</span>
+              <h3 class="card-title">Slot Indian King</h3>
+              <p class="card-desc">Indian mythology themed slot character art</p>
+              <button class="card-view-btn" data-idx="2">VIEW PROJECT</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-info"><span class="card-num">03</span><span class="card-name">Slot Indian King</span></div>
+          <span class="card-type">CHARACTER</span>
+        </div>
+      </div>
+
+      <!-- 04: Tribal Monster -->
+      <div class="portfolio-card" data-category="character" data-index="3">
+        <div class="card-img-wrap">
+          <img src="assets/Artworks/TRIBAL MONSTER.png" alt="Tribal Monster" loading="lazy" />
+          <div class="card-overlay">
+            <div class="card-overlay-content">
+              <span class="card-category-tag">CHARACTER</span>
+              <h3 class="card-title">Tribal Monster</h3>
+              <p class="card-desc">Creature design with tribal markings and fierce expression</p>
+              <button class="card-view-btn" data-idx="3">VIEW PROJECT</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-info"><span class="card-num">04</span><span class="card-name">Tribal Monster</span></div>
+          <span class="card-type">CHARACTER</span>
+        </div>
+      </div>
+
+      <!-- 05: Viking Slot Portrait -->
+      <div class="portfolio-card" data-category="character" data-index="4">
+        <div class="card-img-wrap">
+          <img src="assets/Artworks/VIKING SLOT PORTRAIT.png" alt="Viking Slot Portrait" loading="lazy" />
+          <div class="card-overlay">
+            <div class="card-overlay-content">
+              <span class="card-category-tag">CHARACTER</span>
+              <h3 class="card-title">Viking Slot Portrait</h3>
+              <p class="card-desc">Norse warrior character for slot game — portrait format</p>
+              <button class="card-view-btn" data-idx="4">VIEW PROJECT</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-info"><span class="card-num">05</span><span class="card-name">Viking Slot Portrait</span></div>
+          <span class="card-type">CHARACTER</span>
+        </div>
+      </div>
+
+      <!-- 06: Mr. Employee -->
+      <div class="portfolio-card" data-category="illustration" data-index="5">
+        <div class="card-img-wrap">
+          <img src="assets/Artworks/MR.EMPLOYEE.png" alt="MR. EMPLOYEE" loading="lazy" />
+          <div class="card-overlay">
+            <div class="card-overlay-content">
+              <span class="card-category-tag">ILLUSTRATION</span>
+              <h3 class="card-title">MR. EMPLOYEE</h3>
+              <p class="card-desc">Stylised character illustration with bold graphic treatment</p>
+              <button class="card-view-btn" data-idx="5">VIEW PROJECT</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-info"><span class="card-num">06</span><span class="card-name">MR. EMPLOYEE</span></div>
+          <span class="card-type">ILLUSTRATION</span>
+        </div>
+      </div>
+
+    </div>
+
+    </div><!-- /.portfolio-wrapper -->
+
+    <!-- ArtStation link -->
+    <div class="portfolio-artstation">
+      <a href="https://www.artstation.com/debjit2441139" target="_blank" rel="noopener" class="artstation-btn" id="artstation-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        VIEW FULL PORTFOLIO ON ARTSTATION
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div id="art-lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+    <button id="lb-close" aria-label="Close">&times;</button>
+    <div class="lb-img-wrap">
+      <button class="lb-nav" id="lb-prev" aria-label="Previous artwork">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <img id="lb-img" src="" alt="" />
+      <button class="lb-nav" id="lb-next" aria-label="Next artwork">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <div class="lb-info">
+        <span id="lb-title"></span>
+        <span id="lb-counter"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CV VIEWER MODAL ===================== -->
+  <div id="cv-viewer" role="dialog" aria-modal="true" aria-label="DEBJIT CV Viewer">
+    <!-- Scanline overlay for futuristic feel -->
+    <div class="cv-scanlines"></div>
+    <!-- Top bar -->
+    <div class="cv-top-bar">
+      <div class="cv-title-row">
+        <div class="cv-title-dot"></div>
+        <span class="cv-title-text">DEBJIT // RESUME &amp; PROFILE</span>
+        <div class="cv-title-dot"></div>
+      </div>
+      <div class="cv-controls">
+        <!-- Zoom -->
+        <button class="cv-ctrl-btn" id="cv-zoom-in"  title="Zoom In">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+        </button>
+        <span class="cv-zoom-label" id="cv-zoom-label">100%</span>
+        <button class="cv-ctrl-btn" id="cv-zoom-out" title="Zoom Out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M8 11h6"/></svg>
+        </button>
+        <!-- Scroll -->
+        <button class="cv-ctrl-btn" id="cv-scroll-up"   title="Scroll Up">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+        <button class="cv-ctrl-btn" id="cv-scroll-down" title="Scroll Down">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </button>
+        <!-- Download -->
+        <a href="assets/CV/CV_RESUME PROFILE_v01.pdf" download class="cv-ctrl-btn cv-download" title="Download">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+        <!-- Close -->
+        <button class="cv-ctrl-btn cv-close-btn" id="cv-close" title="Close">&times;</button>
+      </div>
+    </div>
+    <!-- PDF frame wrapper (scrollable) -->
+    <div class="cv-frame-wrap" id="cv-frame-wrap">
+      <div class="cv-inner" id="cv-inner">
+        <iframe id="cv-iframe"
+          src="assets/CV/CV_RESUME PROFILE_v01.pdf"
+          title="DEBJIT CV"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+    <!-- Corner decorations -->
+    <div class="cv-corner cv-c1"></div>
+    <div class="cv-corner cv-c2"></div>
+    <div class="cv-corner cv-c3"></div>
+    <div class="cv-corner cv-c4"></div>
+  </div>
+
+
+  <!-- ===================== SPINE ANIMATION SECTION ===================== -->
+  <section id="spine" class="spine-section section">
+    <div class="section-header">
+      <div class="section-tag">// ANIMATIONS</div>
+      <h2 class="section-title">SPINE <span class="accent">PORTFOLIO</span></h2>
+      <div class="section-line"></div>
+      <p class="section-desc">2D skeletal animations crafted in Spine — from character rigs to UI motion design</p>
+    </div>
+
+    <div class="spine-grid" id="spine-grid">
+
+      <!-- Card 1: Slot Character -->
+      <div class="spine-card" id="spine-card-1">
+        <div class="spine-video-wrap">
+          <video class="spine-video" loop muted playsinline preload="metadata">
+            <source src="assets/Spine Animation/Slot Character 01.mp4" type="video/mp4" />
+          </video>
+          <div class="spine-play-overlay">
+            <div class="spine-play-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span class="spine-hover-label">HOVER TO PLAY</span>
+          </div>
+        </div>
+        <div class="spine-card-info">
+          <span class="spine-num">01</span>
+          <div class="spine-details">
+            <h3 class="spine-title">Slot Character</h3>
+            <span class="spine-tag">Spine 2D · Character Animation</span>
+          </div>
+          <div class="spine-duration">00:15</div>
+        </div>
+      </div>
+
+      <!-- Card 2: Pegasus Day -->
+      <div class="spine-card" id="spine-card-2">
+        <div class="spine-video-wrap">
+          <video class="spine-video" loop muted playsinline preload="metadata">
+            <source src="assets/Spine Animation/Pegasus_Day_Anim_v10.mp4" type="video/mp4" />
+          </video>
+          <div class="spine-play-overlay">
+            <div class="spine-play-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span class="spine-hover-label">HOVER TO PLAY</span>
+          </div>
+        </div>
+        <div class="spine-card-info">
+          <span class="spine-num">02</span>
+          <div class="spine-details">
+            <h3 class="spine-title">Pegasus Day Animation</h3>
+            <span class="spine-tag">Spine 2D · Creature Rig</span>
+          </div>
+          <div class="spine-duration">00:22</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Kraken Ship -->
+      <div class="spine-card" id="spine-card-3">
+        <div class="spine-video-wrap">
+          <video class="spine-video" loop muted playsinline preload="metadata">
+            <source src="assets/Spine Animation/KRAKEN_Ship_Anim_v06.mp4" type="video/mp4" />
+          </video>
+          <div class="spine-play-overlay">
+            <div class="spine-play-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span class="spine-hover-label">HOVER TO PLAY</span>
+          </div>
+        </div>
+        <div class="spine-card-info">
+          <span class="spine-num">03</span>
+          <div class="spine-details">
+            <h3 class="spine-title">Kraken Ship Animation</h3>
+            <span class="spine-tag">Spine 2D · Environment Rig</span>
+          </div>
+          <div class="spine-duration">00:08</div>
+        </div>
+      </div>
+
+      <!-- Card 4: Free Spin Transition -->
+      <div class="spine-card" id="spine-card-4">
+        <div class="spine-video-wrap">
+          <video class="spine-video" loop muted playsinline preload="metadata">
+            <source src="assets/Spine Animation/LEPG_Base Game to Free spin Transition_V01_2.mp4" type="video/mp4" />
+          </video>
+          <div class="spine-play-overlay">
+            <div class="spine-play-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span class="spine-hover-label">HOVER TO PLAY</span>
+          </div>
+        </div>
+        <div class="spine-card-info">
+          <span class="spine-num">04</span>
+          <div class="spine-details">
+            <h3 class="spine-title">Free Spin Transition</h3>
+            <span class="spine-tag">Spine 2D · UI Transition</span>
+          </div>
+          <div class="spine-duration">00:30</div>
+        </div>
+      </div>
+
+      <!-- Card 5: Batch Comp 02 -->
+      <div class="spine-card" id="spine-card-5">
+        <div class="spine-video-wrap">
+          <video class="spine-video" loop muted playsinline preload="metadata">
+            <source src="assets/Spine Animation/Batch_Comp_02.mp4" type="video/mp4" />
+          </video>
+          <div class="spine-play-overlay">
+            <div class="spine-play-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span class="spine-hover-label">HOVER TO PLAY</span>
+          </div>
+        </div>
+        <div class="spine-card-info">
+          <span class="spine-num">05</span>
+          <div class="spine-details">
+            <h3 class="spine-title">Batch_Comp_02</h3>
+            <span class="spine-tag">Spine 2D · Animation</span>
+          </div>
+          <div class="spine-duration">00:08</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== SPINE VIDEO POPUP ===================== -->
+  <div id="spine-popup" class="spine-popup" aria-modal="true" role="dialog">
+    <div class="spine-popup-backdrop" id="spine-popup-backdrop"></div>
+    <div class="spine-popup-panel">
+      <div class="spine-popup-header">
+        <span class="spine-popup-title" id="spine-popup-title">ANIMATION</span>
+        <button class="spine-popup-close" id="spine-popup-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="spine-popup-video-wrap">
+        <video id="spine-popup-video" playsinline></video>
+        <div class="spine-popup-click-area" id="spine-popup-click-area"></div>
+        <div class="spine-popup-bigplay" id="spine-popup-bigplay">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+      </div>
+      <div class="spine-media-bar">
+        <button class="spine-media-btn" id="spine-play-btn" aria-label="Play/Pause">
+          <svg id="spine-play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+        <span class="spine-time" id="spine-time-cur">0:00</span>
+        <div class="spine-progress-wrap" id="spine-progress-wrap">
+          <div class="spine-progress-buf" id="spine-progress-buf"></div>
+          <div class="spine-progress-fill" id="spine-progress-fill"></div>
+          <div class="spine-progress-thumb" id="spine-progress-thumb"></div>
+          <input type="range" class="spine-progress-range" id="spine-progress-range" min="0" max="100" step="0.1" value="0" />
+        </div>
+        <span class="spine-time" id="spine-time-dur">0:00</span>
+        <button class="spine-media-btn" id="spine-vol-btn" aria-label="Mute">
+          <svg id="spine-vol-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path id="spine-vol-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+        </button>
+        <div class="spine-vol-wrap">
+          <input type="range" class="spine-vol-range" id="spine-vol-range" min="0" max="1" step="0.02" value="1" />
+        </div>
+        <button class="spine-media-btn" id="spine-fs-btn" aria-label="Fullscreen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <section id="skills" class="skills-section section">
+    <div class="section-header">
+      <div class="section-tag">// ABILITIES</div>
+      <h2 class="section-title">SKILL <span class="accent">TREE</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-container">
+
+      <!-- SOFTWARE column (cyan bars) -->
+      <div class="skills-col">
+        <div class="skill-category-title">SOFTWARE</div>
+        <div class="skill-item" data-level="99">
+          <div class="skill-header">
+            <span class="skill-name">Adobe Photoshop</span>
+            <span class="skill-level">99%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-w="99"></div></div>
+        </div>
+        <div class="skill-item" data-level="85">
+          <div class="skill-header">
+            <span class="skill-name">After Effects</span>
+            <span class="skill-level">85%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
+        </div>
+        <div class="skill-item" data-level="90">
+          <div class="skill-header">
+            <span class="skill-name">Spine 2D</span>
+            <span class="skill-level">90%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-w="90"></div></div>
+        </div>
+        <div class="skill-item" data-level="80">
+          <div class="skill-header">
+            <span class="skill-name">Toonboom Harmony</span>
+            <span class="skill-level">80%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-w="80"></div></div>
+        </div>
+        <div class="skill-item" data-level="30">
+          <div class="skill-header">
+            <span class="skill-name">Blender</span>
+            <span class="skill-level">30%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-w="30"></div></div>
+        </div>
+        <div class="skill-item" data-level="30">
+          <div class="skill-header">
+            <span class="skill-name">ZBrush</span>
+            <span class="skill-level">30%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-w="30"></div></div>
+        </div>
+      </div>
+
+      <!-- SPECIALTY column (magenta/pink bars) -->
+      <div class="skills-col">
+        <div class="skill-category-title">SPECIALTY</div>
+        <div class="skill-item" data-level="95">
+          <div class="skill-header">
+            <span class="skill-name">Spine 2D Animation</span>
+            <span class="skill-level">95%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill accent-fill" data-w="95"></div></div>
+        </div>
+        <div class="skill-item" data-level="92">
+          <div class="skill-header">
+            <span class="skill-name">Game UI/UX Design</span>
+            <span class="skill-level">92%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill accent-fill" data-w="92"></div></div>
+        </div>
+        <div class="skill-item" data-level="99">
+          <div class="skill-header">
+            <span class="skill-name">Character Design</span>
+            <span class="skill-level">99%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill accent-fill" data-w="99"></div></div>
+        </div>
+        <div class="skill-item" data-level="99">
+          <div class="skill-header">
+            <span class="skill-name">Asset Design</span>
+            <span class="skill-level">99%</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill accent-fill" data-w="99"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT SECTION ===================== -->
+  <section id="contact" class="contact-section section">
+    <div class="contact-bg-fx"></div>
+    <div class="section-header">
+      <div class="section-tag">// CONNECT</div>
+      <h2 class="section-title">GET IN <span class="accent">TOUCH</span></h2>
+      <div class="section-line"></div>
+      <p class="section-desc">Ready to level up your game's visual experience? Let's talk.</p>
+    </div>
+    <div class="contact-container">
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">EMAIL</div>
+            <div class="contact-value">debjit2441139@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">LOCATION</div>
+            <div class="contact-value">Remote Worldwide</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">RESPONSE TIME</div>
+            <div class="contact-value">Within 24 Hours</div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn" id="social-behance" aria-label="Behance">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 11.2c.7-.4 1.1-1 1.1-2C8.9 7 7.5 6 5.4 6H0v12h5.7c2.3 0 3.9-1.1 3.9-3.3 0-1.3-.7-2.2-1.8-2.5zm-5.3-3.3h2.4c.9 0 1.5.4 1.5 1.2s-.6 1.2-1.6 1.2H2.5V7.9zm2.8 8.2H2.5v-2.8h2.9c1 0 1.7.5 1.7 1.4s-.8 1.4-1.8 1.4zm10.6-8.3h-4.1v1.4h4.1V7.8zm-2 2.9c-2.5 0-4.1 1.7-4.1 4.1 0 2.4 1.6 4.1 4.1 4.1 1.8 0 3.1-.8 3.8-2.3l-1.8-.8c-.3.8-1 1.3-1.9 1.3-1.1 0-1.9-.8-2-1.9h5.9c0-.2.1-.5.1-.7 0-2.2-1.5-3.8-4.1-3.8zm-1.9 3.3c.2-1 .9-1.7 1.9-1.7 1 0 1.7.6 1.9 1.7h-3.8z"/></svg>
+          </a>
+          <a href="#" class="social-btn" id="social-artstation" aria-label="ArtStation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.164-1.333H9.419L21.598 22.54l1.92-3.325c.378-.653.482-.878.482-1.467zm-11.129-3.462L7.428 5.004L3.436 12.287h9.435z"/></svg>
+          </a>
+          <a href="#" class="social-btn" id="social-twitter" aria-label="Twitter/X">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="social-btn" id="social-linkedin" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name-input">NAME</label>
+            <input type="text" id="name-input" name="name" placeholder="Your Name" required />
+          </div>
+          <div class="form-group">
+            <label for="email-input">EMAIL</label>
+            <input type="email" id="email-input" name="email" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="project-type">PROJECT TYPE</label>
+          <select id="project-type" name="project_type">
+            <option value="">Select project type...</option>
+            <option value="game-ui">Game UI/UX Design</option>
+            <option value="spine">Spine 2D Animation</option>
+            <option value="event">Event Banner Design</option>
+            <option value="hud">HUD System</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message-input">MESSAGE</label>
+          <textarea id="message-input" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width" id="contact-submit-btn">
+          <span class="btn-glow"></span>
+          <span>SEND MESSAGE</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">DEB</span>
+        <span class="logo-dot">.</span>
+        <span class="logo-dev">JIT</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <p class="footer-tagline">Crafting Digital Worlds, One Pixel at a Time</p>
+      <p class="footer-copy">© 2025 DEBJIT — All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-container">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+      <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous">‹</button>
+      <button class="lightbox-next" id="lightbox-next" aria-label="Next">›</button>
+      <div class="lightbox-img-wrap">
+        <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+      </div>
+      <div class="lightbox-info">
+        <span class="lightbox-title" id="lightbox-title"></span>
+        <span class="lightbox-counter" id="lightbox-counter"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast-msg">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-text">Message sent!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
