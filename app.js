@@ -372,7 +372,23 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
     if (animate) triggerHudMotion();
   }
 
+  function updateHudMetrics() {
+    if (!isPortraitHud()) {
+      document.documentElement.style.removeProperty('--hud-header-h');
+      document.documentElement.style.removeProperty('--hud-deck-h');
+      return;
+    }
+    const navEl = $('#bfs-nav');
+    if (infoBar) {
+      document.documentElement.style.setProperty('--hud-header-h', `${Math.ceil(infoBar.getBoundingClientRect().height)}px`);
+    }
+    if (navEl) {
+      document.documentElement.style.setProperty('--hud-deck-h', `${Math.ceil(navEl.getBoundingClientRect().height)}px`);
+    }
+  }
+
   function syncLayoutMode() {
+    updateHudMetrics();
     if (isPortraitHud()) {
       applyPortraitStage(activeHref, false);
       updateHeaderLabels(activeHref, true);
@@ -435,6 +451,13 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 
   window.addEventListener('resize', syncLayoutMode, { passive: true });
   window.addEventListener('orientationchange', () => setTimeout(syncLayoutMode, 80));
+  document.fonts?.ready?.then(updateHudMetrics);
+  if (typeof ResizeObserver !== 'undefined') {
+    const hudRo = new ResizeObserver(updateHudMetrics);
+    if (infoBar) hudRo.observe(infoBar);
+    const navEl = $('#bfs-nav');
+    if (navEl) hudRo.observe(navEl);
+  }
   syncLayoutMode();
 
   // ── Shared ripple helper ──
