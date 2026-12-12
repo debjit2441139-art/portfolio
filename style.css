@@ -43,6 +43,9 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  touch-action: pan-y;
 }
 
 body {
@@ -50,8 +53,9 @@ body {
   color: var(--text-primary);
   font-family: var(--font-body);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow: visible;
   min-height: 100vh;
+  touch-action: pan-y;
 }
 
 body.nav-open { overflow: hidden; }
@@ -2153,6 +2157,57 @@ body.body-loading {
   color: var(--text-muted);
 }
 
+.hud-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-primary.is-loading {
+  opacity: 0.78;
+  cursor: wait;
+}
+
+.contact-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  background: rgba(6, 13, 30, 0.9);
+  color: var(--accent-cyan);
+}
+.contact-status[hidden] { display: none; }
+.contact-status.is-success {
+  border-color: rgba(6, 214, 160, 0.55);
+  background: rgba(6, 214, 160, 0.08);
+  color: var(--accent-green);
+}
+.contact-status.is-error {
+  border-color: rgba(247, 37, 133, 0.55);
+  background: rgba(247, 37, 133, 0.08);
+  color: var(--accent-pink);
+}
+.contact-retry-btn {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-family: var(--font-heading);
+  font-size: 0.64rem;
+  letter-spacing: 1.5px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.04);
+}
+
 /* =========================================
    FOOTER
    ========================================= */
@@ -3019,6 +3074,10 @@ body.body-loading {
 /* =========================================
    TOUCH DEVICES: DISABLE HOVER-ONLY FX
    ========================================= */
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  html { scroll-behavior: auto; }
+}
+
 @media (hover: none), (pointer: coarse) {
   #cyan-cursor { display: none !important; }
   .bfs-list-item:hover::after { animation: none; display: none; }
@@ -3121,7 +3180,10 @@ body.body-loading {
 @media (max-width: 767px) {
   html {
     height: auto;
-    overflow-x: clip;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-behavior: auto;
+    touch-action: pan-y;
   }
 
   body {
@@ -3129,10 +3191,10 @@ body.body-loading {
     height: auto;
     min-height: 100dvh;
     max-height: none;
-    overflow-x: clip;
-    overflow-y: visible;
+    overflow: visible;
     padding: 0;
     background: #07090f;
+    touch-action: pan-y;
   }
 
   /* Navigation is the fixed bottom Command Deck on portrait phones */
@@ -3141,34 +3203,40 @@ body.body-loading {
     display: none !important;
   }
 
-  /* Hero wrapper holds fixed HUD chrome + home stage without creating a stacking context trap */
+  /* Hero wrapper holds fixed HUD chrome + home stage without creating a stacking context or scroll trap */
   #home.bfs-screen {
-    display: block;
+    display: flex;
+    flex-direction: column;
     position: static;
     z-index: auto;
     width: 100%;
-    height: 100dvh;
-    min-height: 0;
+    height: auto;
+    min-height: 100dvh;
     overflow: visible;
+    touch-action: pan-y;
   }
 
   body.hud-section-view #home.bfs-screen {
+    display: block;
     height: 0;
     min-height: 0;
     overflow: visible;
   }
 
   .bfs-main {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     position: static;
     z-index: auto;
     width: 100%;
-    height: 100dvh;
+    height: auto;
     min-height: 0;
     overflow: visible;
   }
 
   body.hud-section-view .bfs-main {
+    display: block;
     height: 0;
     min-height: 0;
     overflow: visible;
@@ -3241,10 +3309,11 @@ body.body-loading {
     border-width: 1.5px 1.5px 0 0;
   }
 
-  /* 2. STAGE: 100dvh touch-scrollable container with clearance for fixed header & deck */
+  /* 2. STAGE: native window scroll owner with clearance for fixed header & deck */
   .bfs-portfolio-word {
     width: 100%;
-    height: 100dvh;
+    flex: 1;
+    height: auto;
     min-height: 0;
     position: relative;
     z-index: 5;
@@ -3254,10 +3323,7 @@ body.body-loading {
     padding: calc(var(--hud-header-h, 82px) + 12px) calc(18px + env(safe-area-inset-right)) calc(var(--hud-deck-h, 126px) + 42px) calc(18px + env(safe-area-inset-left));
     font-size: clamp(1.95rem, 10.2vw, 4.4rem);
     letter-spacing: 0.045em;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
+    overflow: visible;
     touch-action: pan-y;
   }
 
@@ -3273,23 +3339,31 @@ body.body-loading {
     display: block;
     width: 100%;
     max-width: 100%;
-    height: 100dvh;
-    min-height: 0;
+    height: auto;
+    min-height: 100dvh;
     margin: 0;
-    padding: calc(var(--hud-header-h, 82px) + 16px) calc(16px + env(safe-area-inset-right)) calc(var(--hud-deck-h, 126px) + 56px) calc(16px + env(safe-area-inset-left));
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
+    padding: calc(var(--hud-header-h, 82px) + 16px) calc(16px + env(safe-area-inset-right)) calc(var(--hud-deck-h, 126px) + 64px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+    overflow: visible;
     touch-action: pan-y;
     position: relative;
     z-index: 5;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(0, 212, 255, 0.45) rgba(4, 9, 20, 0.5);
   }
-  .section.hud-active::-webkit-scrollbar { width: 4px; }
-  .section.hud-active::-webkit-scrollbar-track { background: rgba(4, 9, 20, 0.4); }
-  .section.hud-active::-webkit-scrollbar-thumb { background: rgba(0, 212, 255, 0.5); border-radius: 2px; }
+
+  body.hud-input-focused .section.hud-active {
+    padding-bottom: 28px;
+  }
+
+  body.hud-input-focused .bfs-list,
+  body.hud-input-focused .bfs-status-bar {
+    transform: translateY(120%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .bfs-list,
+  .bfs-status-bar {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
 
   /* Motion on section change */
   body.hud-transitioning .bfs-info-bar,
@@ -3554,6 +3628,16 @@ body.body-loading {
     gap: 14px;
   }
   .contact-form { gap: 14px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    font-size: 16px;
+  }
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--hud-deck-h, 126px) + 42px + env(safe-area-inset-bottom));
+  }
   .btn-primary, .btn-secondary {
     width: 100%;
     justify-content: center;
@@ -3594,12 +3678,19 @@ body.body-loading {
    Keep desktop left-sidebar + right-stage structure, compact 190px sidebar, no subtitles
    ========================================= */
 @media (orientation: landscape) and (max-height: 500px) {
-  html, body {
+  html {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-behavior: auto;
+    touch-action: pan-y;
+  }
+
+  body {
     height: auto;
     min-height: 100dvh;
     max-height: none;
-    overflow-x: clip;
-    overflow-y: visible;
+    overflow: visible;
     display: block;
     padding: 0;
     touch-action: pan-y;

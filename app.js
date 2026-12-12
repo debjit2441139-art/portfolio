@@ -47,6 +47,7 @@
     screen.classList.add('ls-done');
     document.body.classList.remove('body-loading');
     screen.addEventListener('transitionend', () => screen.remove(), { once: true });
+    setTimeout(() => { if (screen.parentNode) screen.remove(); }, 900);
   }
 })();
 
@@ -364,11 +365,11 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
         const isTarget = sec === target;
         sec.classList.toggle('hud-active', isTarget);
         if (isTarget) {
-          sec.scrollTop = 0;
           revealSectionContents(sec);
         }
       });
     }
+    window.scrollTo({ top: 0, behavior: 'auto' });
     if (animate) triggerHudMotion();
   }
 
@@ -433,10 +434,11 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
       } else {
         updateHeaderLabels(href, false);
         triggerRipple(item);
+        const scrollBehavior = (!canHoverFine() || prefersReducedMotion()) ? 'auto' : 'smooth';
         setTimeout(() => {
           const target = document.querySelector(href);
-          if (target) target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-        }, 200);
+          if (target) target.scrollIntoView({ behavior: scrollBehavior });
+        }, scrollBehavior === 'auto' ? 0 : 200);
       }
     });
 
@@ -716,50 +718,172 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 
 
 // =========================================
-// CONTACT FORM
+// CONTACT FORM (Web3Forms static form-to-email)
 // =========================================
 (function initContactForm() {
-  const form = $('#contact-form');
-  const toast = $('#toast-msg');
-  const toastText = $('#toast-text');
+  // Replace YOUR_ACCESS_KEY_HERE with your free public Web3Forms Access Key
+  // created for debjit2441139@gmail.com at https://web3forms.com
+  const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
+  const WEB3FORMS_ENDPOINT   = 'https://api.web3forms.com/submit';
+  const MAX_MESSAGE_LENGTH   = 2000;
+
+  const form       = $('#contact-form');
+  const statusEl   = $('#contact-status');
+  const submitBtn  = $('#contact-submit-btn');
+  const btnLabel   = submitBtn?.querySelector('.btn-label') || submitBtn?.querySelector('span:not(.btn-glow)');
+  const toast      = $('#toast-msg');
+  const toastText  = $('#toast-text');
+
+  let isSubmitting = false;
+  let blurTimer    = null;
 
   function showToast(msg, success = true) {
+    if (!toast || !toastText) return;
     toastText.textContent = msg;
     toast.style.borderColor = success ? 'rgba(6,214,160,0.4)' : 'rgba(247,37,133,0.4)';
     toast.style.color = success ? 'var(--accent-green)' : 'var(--accent-pink)';
     toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3500);
+    setTimeout(() => toast.classList.remove('show'), 3800);
   }
 
-  form?.addEventListener('submit', e => {
+  function setStatus(type, text, showRetry = false) {
+    if (!statusEl) return;
+    statusEl.hidden = false;
+    statusEl.className = `contact-status ${type === 'success' ? 'is-success' : 'is-error'}`;
+    statusEl.textContent = '';
+
+    const msgSpan = document.createElement('span');
+    msgSpan.textContent = text;
+    statusEl.appendChild(msgSpan);
+
+    if (showRetry) {
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'contact-retry-btn';
+      retryBtn.id = 'contact-retry-btn';
+      retryBtn.textContent = 'RETRY';
+      retryBtn.addEventListener('click', () => form?.requestSubmit());
+      statusEl.appendChild(retryBtn);
+    }
+  }
+
+  function clearStatus() {
+    if (!statusEl) return;
+    statusEl.hidden = true;
+    statusEl.textContent = '';
+    statusEl.className = 'contact-status';
+  }
+
+  // Keep mobile keyboard from hiding inputs or submit button
+  form?.addEventListener('focusin', e => {
+    if (!e.target.matches('input, textarea, select')) return;
+    clearTimeout(blurTimer);
+    if (isPortraitHud()) {
+      document.body.classList.add('hud-input-focused');
+      setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'auto' }), 150);
+    }
+  });
+
+  form?.addEventListener('focusout', () => {
+    clearTimeout(blurTimer);
+    blurTimer = setTimeout(() => {
+      if (!form.contains(document.activeElement)) {
+        document.body.classList.remove('hud-input-focused');
+      }
+    }, 180);
+  });
+
+  form?.addEventListener('submit', async e => {
     e.preventDefault();
-    const name = $('#name-input')?.value.trim();
-    const email = $('#email-input')?.value.trim();
-    const message = $('#message-input')?.value.trim();
+    if (isSubmitting) return;
+
+    // Silent block if hidden honeypot field was filled by a bot
+    const botcheck = $('#botcheck-input');
+    if (botcheck?.checked) return;
+
+    const name        = $('#name-input')?.value.trim() || '';
+    const email       = $('#email-input')?.value.trim() || '';
+    const projectType = $('#project-type')?.value || '';
+    const message     = $('#message-input')?.value.trim() || '';
 
     if (!name || !email || !message) {
-      showToast('Please fill in all required fields.', false);
+      const msg = 'Please fill in your name, email, and message.';
+      setStatus('error', msg);
+      showToast(msg, false);
       return;
     }
 
     const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailReg.test(email)) {
-      showToast('Please enter a valid email address.', false);
+      const msg = 'Please enter a valid email address.';
+      setStatus('error', msg);
+      showToast(msg, false);
       return;
     }
 
-    // Simulate sending
-    const btn = $('#contact-submit-btn');
-    const btnSpan = btn?.querySelector('span:not(.btn-glow)');
-    if (btnSpan) btnSpan.textContent = 'SENDING...';
-    btn.disabled = true;
+    if (message.length > MAX_MESSAGE_LENGTH) {
+      const msg = `Message exceeds ${MAX_MESSAGE_LENGTH} character limit.`;
+      setStatus('error', msg);
+      showToast(msg, false);
+      return;
+    }
 
-    setTimeout(() => {
-      showToast('Message sent! I\'ll reply within 24 hours. ✓');
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_ACCESS_KEY_HERE') {
+      const msg = 'Email service not configured yet. Add your Web3Forms Access Key in app.js.';
+      setStatus('error', msg, true);
+      showToast(msg, false);
+      return;
+    }
+
+    isSubmitting = true;
+    clearStatus();
+    if (btnLabel) btnLabel.textContent = 'TRANSMITTING...';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.classList.add('is-loading');
+    }
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Portfolio message from ${name}`,
+          from_name: name,
+          name,
+          email,
+          replyto: email,
+          project_type: projectType || 'Not specified',
+          message,
+          botcheck: '',
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Transmission failed.');
+      }
+
       form.reset();
-      if (btnSpan) btnSpan.textContent = 'SEND MESSAGE';
-      btn.disabled = false;
-    }, 1500);
+      document.body.classList.remove('hud-input-focused');
+      setStatus('success', 'Transmission sent');
+      showToast('Transmission sent ✓');
+    } catch (err) {
+      const errMsg = err?.message ? `Transmission failed: ${err.message}` : 'Transmission failed. Please retry.';
+      setStatus('error', errMsg, true);
+      showToast('Transmission failed. Tap RETRY.', false);
+    } finally {
+      isSubmitting = false;
+      if (btnLabel) btnLabel.textContent = 'SEND MESSAGE';
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('is-loading');
+      }
+    }
   });
 })();
 
@@ -853,7 +977,7 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 })();
 
 // =========================================
-// SMOOTH SCROLL FOR NAV LINKS
+// SMOOTH SCROLL FOR NAV LINKS (disabled on touch devices)
 // =========================================
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', e => {
@@ -864,7 +988,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     if (window.__syncBfsHud) window.__syncBfsHud(href);
     const offset = href === '#home' ? 0 : 72;
     const top = target.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    window.scrollTo({ top, behavior: (!canHoverFine() || isPortraitHud() || prefersReducedMotion()) ? 'auto' : 'smooth' });
   });
 });
 

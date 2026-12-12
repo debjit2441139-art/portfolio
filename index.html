@@ -768,14 +768,16 @@
       </div>
 
       <form class="contact-form" id="contact-form" novalidate>
+        <!-- Honeypot field to block spam bots -->
+        <input type="checkbox" name="botcheck" id="botcheck-input" class="hud-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="form-row">
           <div class="form-group">
             <label for="name-input">NAME</label>
-            <input type="text" id="name-input" name="name" placeholder="Your Name" required />
+            <input type="text" id="name-input" name="name" placeholder="Your Name" maxlength="100" required />
           </div>
           <div class="form-group">
             <label for="email-input">EMAIL</label>
-            <input type="email" id="email-input" name="email" placeholder="your@email.com" required />
+            <input type="email" id="email-input" name="email" placeholder="your@email.com" maxlength="160" required />
           </div>
         </div>
         <div class="form-group">
@@ -791,13 +793,14 @@
         </div>
         <div class="form-group">
           <label for="message-input">MESSAGE</label>
-          <textarea id="message-input" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+          <textarea id="message-input" name="message" rows="5" maxlength="2000" placeholder="Tell me about your project..." required></textarea>
         </div>
         <button type="submit" class="btn-primary full-width" id="contact-submit-btn">
           <span class="btn-glow"></span>
-          <span>SEND MESSAGE</span>
+          <span class="btn-label">SEND MESSAGE</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
+        <div class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></div>
       </form>
     </div>
   </section>
