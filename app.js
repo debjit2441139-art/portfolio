@@ -721,9 +721,8 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 // CONTACT FORM (Web3Forms static form-to-email)
 // =========================================
 (function initContactForm() {
-  // Replace YOUR_ACCESS_KEY_HERE with your free public Web3Forms Access Key
-  // created for debjit2441139@gmail.com at https://web3forms.com
-  const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
+  // Public Web3Forms Access Key linked to debjit2441139@gmail.com
+  const WEB3FORMS_ACCESS_KEY = '3ab20d51-5dc5-40c0-a00c-ea2d374cc883';
   const WEB3FORMS_ENDPOINT   = 'https://api.web3forms.com/submit';
   const MAX_MESSAGE_LENGTH   = 2000;
 
